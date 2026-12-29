@@ -22,7 +22,8 @@ class ImportClients {
     }
 
     @Bean
-    Job clientJob(JobRepository repository, Step importStep) {
-        return new JobBuilder("clientJob", repository).start(importStep).build();
+    Job clientJob(JobRepository repository, Step importStep, Step statisticsStep, Step pdfReportStep) {
+        return new JobBuilder("clientJob", repository).start(importStep)
+                .next(statisticsStep).next(pdfReportStep).build();
     }
 }
